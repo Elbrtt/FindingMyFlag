@@ -50056,28 +50056,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3530997056909452006, guid: 359a5d634c7f39d4fbe7bef8119f08b8, type: 3}
   m_PrefabInstance: {fileID: 4970984788881839088}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &737855127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 737855123}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57931e88eccab524e915fe492cec8610, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovemenComponent
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  speed: 3
-  rotateSpeed: 8
-  avoidanceAngleStep: 15
-  avoidanceMaxAngle: 90
 --- !u!4 &737855128 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2859865274945793221, guid: 359a5d634c7f39d4fbe7bef8119f08b8, type: 3}
@@ -102444,9 +102422,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1805957767}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3530997056909452006, guid: 359a5d634c7f39d4fbe7bef8119f08b8, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 737855127}
     - targetCorrespondingSourceObject: {fileID: 3530997056909452006, guid: 359a5d634c7f39d4fbe7bef8119f08b8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 737855131}

@@ -4,18 +4,24 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float rotateSpeed = 4f;
+    [SerializeField] private float playerSpeed = 3f;
     [SerializeField] private TextMeshProUGUI detectText;
 
-    private MovemenComponent movementComponent;
     private Rigidbody rigidBody;
+    private Vector2 moveInput;
 
     public bool isDetected;
     private bool isMoving;
 
     private void Awake()
     {
-        movementComponent = GetComponent<MovemenComponent>();
         rigidBody = GetComponent<Rigidbody>();
+    }
+
+    private void Update()
+    {
+        moveInput = GameInput.Instance.GetMovementVectorNormalized();
+        isMoving = moveInput != Vector2.zero;
     }
 
     private void LateUpdate()
@@ -37,17 +43,14 @@ public class Player : MonoBehaviour
 
     private void HandleMovement()
     {
-        Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
-
-        float moveDistance = movementComponent.GetSpeed() * Time.deltaTime;
         Vector3 moveDir = new Vector3(moveInput.x, 0, moveInput.y);
+        rigidBody.linearVelocity = moveDir * playerSpeed;
 
-        isMoving = moveInput != Vector2.zero;
-
-        transform.forward = Vector3.Slerp(transform.forward, moveDir, Time.deltaTime * rotateSpeed);
-
-        rigidBody.linearVelocity = new Vector3(moveInput.x,0,moveInput.y) * 5f;
-        //movementComponent.Move(moveDir, moveDistance);
+        if (isMoving)
+        {
+            Quaternion target = Quaternion.LookRotation(moveDir);
+            rigidBody.MoveRotation(Quaternion.Slerp(rigidBody.rotation, target, rotateSpeed * Time.fixedDeltaTime));
+        }
     }
 
     private IEnumerator ResetDetect()
