@@ -7,6 +7,13 @@ public class Player : MonoBehaviour
     [SerializeField] private float playerSpeed = 3f;
     [SerializeField] private TextMeshProUGUI detectText;
 
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float rayHeight = 1f;
+    [SerializeField] private float rayDistance = 3f;
+    [SerializeField] private float groundOffset = 0f;
+    [SerializeField] private float maxVerticalSpeed = 20f;
+
+
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
@@ -24,7 +31,7 @@ public class Player : MonoBehaviour
         isMoving = moveInput != Vector2.zero;
     }
 
-    private void LateUpdate()
+    private void FixedUpdate()
     {
         if(isDetected)
         {
@@ -44,13 +51,32 @@ public class Player : MonoBehaviour
     private void HandleMovement()
     {
         Vector3 moveDir = new Vector3(moveInput.x, 0, moveInput.y);
-        rigidBody.linearVelocity = moveDir * playerSpeed;
+        Vector3 horizontalVector = moveDir * playerSpeed;
+
+        float yVector = GroundSnap(horizontalVector);
+        rigidBody.linearVelocity = new Vector3(horizontalVector.x,yVector,horizontalVector.z);
 
         if (isMoving)
         {
             Quaternion target = Quaternion.LookRotation(moveDir);
             rigidBody.MoveRotation(Quaternion.Slerp(rigidBody.rotation, target, rotateSpeed * Time.fixedDeltaTime));
         }
+    }
+
+    float GroundSnap(Vector3 horizontalVelocity)
+    {
+        Vector3 predicted = rigidBody.position + horizontalVelocity * Time.fixedDeltaTime;
+        Vector3 origin = predicted + Vector3.up * rayHeight;
+
+        if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit,
+                rayHeight + rayDistance, groundLayer, QueryTriggerInteraction.Ignore))
+        {
+            return 0f;
+        }
+
+        float targetY = hit.point.y + groundOffset;
+        float vy = (targetY - rigidBody.position.y) / Time.fixedDeltaTime;
+        return Mathf.Clamp(vy, -maxVerticalSpeed, maxVerticalSpeed);
     }
 
     private IEnumerator ResetDetect()

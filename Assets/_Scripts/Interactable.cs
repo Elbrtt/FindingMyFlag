@@ -7,7 +7,8 @@ public class Interactable : MonoBehaviour
         if(other.gameObject.TryGetComponent(out Player player))
         {
             Debug.Log("Object Interacted");
-            Destroy(gameObject, 3f);
+            GameplayUI.Instance.UpdateScore();
+            Destroy(gameObject, 0.1f);
         }
     }
 }
