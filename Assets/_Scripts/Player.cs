@@ -3,8 +3,6 @@ using TMPro;
 using UnityEngine;
 public class Player : MonoBehaviour
 {
-    private InputSystem_Actions playerInput;
-
     [SerializeField] private float rotateSpeed = 4f;
     [SerializeField] private TextMeshProUGUI detectText;
 
@@ -17,14 +15,7 @@ public class Player : MonoBehaviour
         movementComponent = GetComponent<MovemenComponent>();
     }
 
-    void Start()
-    {
-        playerInput = new InputSystem_Actions();
-
-        playerInput.Enable();
-    }
-
-    void Update()
+    private void LateUpdate()
     {
         if(isDetected)
         {
@@ -43,7 +34,7 @@ public class Player : MonoBehaviour
 
     private void HandleMovement()
     {
-        Vector2 moveInput = playerInput.Player.Move.ReadValue<Vector2>().normalized;
+        Vector2 moveInput = GameInput.Instance.GetMovementVectorNormalized();
 
         float moveDistance = movementComponent.GetSpeed() * Time.deltaTime;
         Vector3 moveDir = new Vector3(moveInput.x, 0, moveInput.y);
@@ -56,7 +47,6 @@ public class Player : MonoBehaviour
     private IEnumerator ResetDetect()
     {
         yield return new WaitForSeconds(2f);
-
         isDetected = false;
     }
 }
