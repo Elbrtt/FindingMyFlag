@@ -7,12 +7,15 @@ public class Player : MonoBehaviour
     [SerializeField] private TextMeshProUGUI detectText;
 
     private MovemenComponent movementComponent;
+    private Rigidbody rigidBody;
 
     public bool isDetected;
+    private bool isMoving;
 
     private void Awake()
     {
         movementComponent = GetComponent<MovemenComponent>();
+        rigidBody = GetComponent<Rigidbody>();
     }
 
     private void LateUpdate()
@@ -39,9 +42,12 @@ public class Player : MonoBehaviour
         float moveDistance = movementComponent.GetSpeed() * Time.deltaTime;
         Vector3 moveDir = new Vector3(moveInput.x, 0, moveInput.y);
 
+        isMoving = moveInput != Vector2.zero;
+
         transform.forward = Vector3.Slerp(transform.forward, moveDir, Time.deltaTime * rotateSpeed);
 
-        movementComponent.Move(moveDir, moveDistance);
+        rigidBody.linearVelocity = new Vector3(moveInput.x,0,moveInput.y) * 5f;
+        //movementComponent.Move(moveDir, moveDistance);
     }
 
     private IEnumerator ResetDetect()
@@ -49,4 +55,6 @@ public class Player : MonoBehaviour
         yield return new WaitForSeconds(2f);
         isDetected = false;
     }
+
+    public bool IsPlayerMoving() => isMoving;
 }
