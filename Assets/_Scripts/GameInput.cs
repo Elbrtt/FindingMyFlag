@@ -1,8 +1,7 @@
 using UnityEngine;
-
 public class GameInput : MonoBehaviour
 {
-    public static GameInput Instance {  get; private set; }
+    public static GameInput Instance { get; private set; }
     private InputSystem_Actions inputActions;
 
 

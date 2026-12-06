@@ -13,7 +13,5 @@ public class GameManager : MonoBehaviour
     }
 
     public void IncreaseFlag() => collectedFlag++;
-
     public int GetFlagScore() => collectedFlag;
-
 }
