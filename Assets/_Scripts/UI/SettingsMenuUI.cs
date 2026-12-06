@@ -1,0 +1,46 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SettingsMenuUI : MonoBehaviour
+{
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button exitButton;
+
+    private void Awake()
+    {
+        resumeButton.onClick.AddListener(() =>
+        {
+            ToggleMenu();
+        });
+
+        settingsButton.onClick.AddListener(() =>
+        {
+
+        });
+
+        exitButton.onClick.AddListener(() =>
+        {
+            Time.timeScale = 1f;
+            Loader.Load(Loader.Scene.MainMenu);
+        });
+
+    }
+
+    private void Start()
+    {
+        GameInput.Instance.OnToggleSettings += ToggleMenu;
+        gameObject.SetActive(false);
+    }
+
+    private void ToggleMenu()
+    {
+        GameManager.Instance.TogglePauseGame();
+        gameObject.SetActive(!gameObject.activeSelf);
+    }
+
+    private void OnDestroy()
+    {
+        GameInput.Instance.OnToggleSettings -= ToggleMenu;
+    }
+}
