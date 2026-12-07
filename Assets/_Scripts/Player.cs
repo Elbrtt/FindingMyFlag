@@ -5,7 +5,6 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private float rotateSpeed = 4f;
     [SerializeField] private float playerSpeed = 3f;
-    [SerializeField] private TextMeshProUGUI detectText;
 
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float rayHeight = 1f;
@@ -17,7 +16,6 @@ public class Player : MonoBehaviour
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
-    public bool isDetected;
     private bool isMoving;
 
     private void Awake()
@@ -33,18 +31,6 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(isDetected)
-        {
-            detectText.text = "detected";
-            detectText.color = Color.red;
-            StartCoroutine(ResetDetect());
-        }
-        else
-        {
-            detectText.text = "not detected";
-            detectText.color = Color.white;
-        }
-
         HandleMovement();
     }
 
@@ -63,11 +49,10 @@ public class Player : MonoBehaviour
         }
     }
 
-    float GroundSnap(Vector3 horizontalVelocity)
+    private float GroundSnap(Vector3 horizontalVelocity)
     {
         Vector3 predicted = rigidBody.position + horizontalVelocity * Time.fixedDeltaTime;
         Vector3 origin = predicted + Vector3.up * rayHeight;
-
         if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit,
                 rayHeight + rayDistance, groundLayer, QueryTriggerInteraction.Ignore))
         {
@@ -79,10 +64,9 @@ public class Player : MonoBehaviour
         return Mathf.Clamp(vy, -maxVerticalSpeed, maxVerticalSpeed);
     }
 
-    private IEnumerator ResetDetect()
+    public void OnDetected()
     {
-        yield return new WaitForSeconds(2f);
-        isDetected = false;
+        transform.position = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
     }
 
     public bool IsPlayerMoving() => isMoving;
