@@ -12,6 +12,7 @@ public class GameplayUI : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+
     }
 
     public void UpdateScore()

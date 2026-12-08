@@ -7,6 +7,10 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button exitButton;
 
+    [Header("Panels")]
+    [SerializeField] private GameObject mainPanel;
+    [SerializeField] private SettingsPanelUI settingsPanel;
+
     private void Awake()
     {
         resumeButton.onClick.AddListener(() =>
@@ -16,7 +20,9 @@ public class SettingsMenuUI : MonoBehaviour
 
         settingsButton.onClick.AddListener(() =>
         {
-
+            settingsPanel.ShowPanel();
+            settingsPanel.boo = () => mainPanel.SetActive(true); //revamp nanti masih rawan bug
+            mainPanel.SetActive(false);
         });
 
         exitButton.onClick.AddListener(() =>
