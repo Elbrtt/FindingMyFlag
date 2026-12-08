@@ -6,6 +6,7 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button exitButton;
+    [SerializeField] private Player player;
 
     [Header("Panels")]
     [SerializeField] private GameObject mainPanel;
@@ -21,7 +22,7 @@ public class SettingsMenuUI : MonoBehaviour
         settingsButton.onClick.AddListener(() =>
         {
             settingsPanel.ShowPanel();
-            settingsPanel.boo = () => mainPanel.SetActive(true); //revamp nanti masih rawan bug
+            settingsPanel.SetPrevPanel(() => mainPanel.SetActive(true)); //revamp nanti masih rawan bug
             mainPanel.SetActive(false);
         });
 
@@ -41,6 +42,9 @@ public class SettingsMenuUI : MonoBehaviour
 
     private void ToggleMenu()
     {
+
+        if (player.IsPlayerDetected()) return;
+
         GameManager.Instance.TogglePauseGame();
         gameObject.SetActive(!gameObject.activeSelf);
     }

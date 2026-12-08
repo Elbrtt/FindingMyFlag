@@ -12,7 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float groundOffset = 0f;
     [SerializeField] private float maxVerticalSpeed = 20f;
 
-
+    private bool isDetected;
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
@@ -66,8 +66,18 @@ public class Player : MonoBehaviour
 
     public void OnDetected()
     {
+        if (isDetected) return;
+
+        PlayerDetectedUI.Instance.ToggleDetected();
+        isDetected = true;
+    }
+
+    public void RestartPlayerToSpawnPoint()
+    {
         transform.position = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
     }
 
     public bool IsPlayerMoving() => isMoving;
+    public bool IsPlayerDetected() => isDetected;
+    public bool ResetDetected() => isDetected = false;
 }

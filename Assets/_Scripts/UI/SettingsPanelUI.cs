@@ -6,14 +6,14 @@ public class SettingsPanelUI : MonoBehaviour
 {
     [SerializeField] private Button exitButton;
 
-    public Action boo;
+    public Action OnTogglePrevPanel;
 
     private void Awake()
     {
         exitButton.onClick.AddListener(() =>
         {
             HidePanel();
-            boo?.Invoke();
+            OnTogglePrevPanel?.Invoke();
         });
     }
 
@@ -22,7 +22,7 @@ public class SettingsPanelUI : MonoBehaviour
         HidePanel();
     }
 
+    public void SetPrevPanel(Action func) => OnTogglePrevPanel = func;
     public void HidePanel() => gameObject.SetActive(false);
-
     public void ShowPanel() => gameObject.SetActive(true);
 }

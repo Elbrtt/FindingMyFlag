@@ -9,6 +9,7 @@ public class WatchTowerCollider : MonoBehaviour
     {
         if (other.TryGetComponent(out Player player))
         {
+            if (player.IsPlayerDetected()) return;
             StartCoroutine(DelayDetection(player));
         }
     }
