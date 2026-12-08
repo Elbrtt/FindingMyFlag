@@ -6,6 +6,11 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button exitButton;
+    [SerializeField] private Player player;
+
+    [Header("Panels")]
+    [SerializeField] private GameObject mainPanel;
+    [SerializeField] private SettingsPanelUI settingsPanel;
 
     private void Awake()
     {
@@ -16,7 +21,9 @@ public class SettingsMenuUI : MonoBehaviour
 
         settingsButton.onClick.AddListener(() =>
         {
-
+            settingsPanel.ShowPanel();
+            settingsPanel.SetPrevPanel(() => mainPanel.SetActive(true)); //revamp nanti masih rawan bug
+            mainPanel.SetActive(false);
         });
 
         exitButton.onClick.AddListener(() =>
@@ -35,6 +42,9 @@ public class SettingsMenuUI : MonoBehaviour
 
     private void ToggleMenu()
     {
+
+        if (player.IsPlayerDetected()) return;
+
         GameManager.Instance.TogglePauseGame();
         gameObject.SetActive(!gameObject.activeSelf);
     }
