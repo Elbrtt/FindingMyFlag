@@ -35,6 +35,7 @@ public class PlayerDetectedUI : MonoBehaviour
 
     private void HandleStateChanged(GameState newState)
     {
-        gameObject.SetActive(newState == GameState.Detected ? true : false);
+        gameObject.SetActive(newState == GameState.Detected);
+
     }
 }

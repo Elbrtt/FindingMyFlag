@@ -24,6 +24,7 @@ public class GameInput : MonoBehaviour
     {
         if (Instance != this) return;
         inputActions.Player.ToggleSettings.performed -= ToggleSettingsPerformed;
+        inputActions.Player.Disable();
         inputActions.Dispose();
         Instance = null;
     }
