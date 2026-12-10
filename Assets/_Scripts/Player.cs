@@ -12,11 +12,15 @@ public class Player : MonoBehaviour
     [SerializeField] private float groundOffset = 0f;
     [SerializeField] private float maxVerticalSpeed = 20f;
 
+    [SerializeField] private float respawnGraceTime = 1f;
+
+
     private bool isDetected;
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
     private bool isMoving;
+    private float immuneUntil;
 
     private void Awake()
     {
@@ -66,18 +70,26 @@ public class Player : MonoBehaviour
 
     public void OnDetected()
     {
-        if (isDetected) return;
+        if (isDetected || Time.time < immuneUntil) return;
 
-        PlayerDetectedUI.Instance.ToggleDetected();
         isDetected = true;
+        GameManager.Instance.SetState(GameState.Detected);
     }
 
-    public void RestartPlayerToSpawnPoint()
+    public void Respawn()
     {
-        transform.position = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
+        Vector3 pos = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
+
+        rigidBody.linearVelocity = Vector3.zero;
+        rigidBody.position = pos;
+        transform.position = pos;
+        Physics.SyncTransforms();
+
+        isDetected = false;
+        immuneUntil = Time.time + respawnGraceTime;
+        GameManager.Instance.SetState(GameState.Playing);
     }
 
     public bool IsPlayerMoving() => isMoving;
     public bool IsPlayerDetected() => isDetected;
-    public bool ResetDetected() => isDetected = false;
 }

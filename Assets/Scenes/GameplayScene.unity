@@ -108764,7 +108764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5471c3dbd0f393d40bb2084b13cc4c6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WatchTowerCollider
-  delayDuration: 0.5
+  delayDuration: 0.4
 --- !u!64 &2061195730
 MeshCollider:
   m_ObjectHideFlags: 0

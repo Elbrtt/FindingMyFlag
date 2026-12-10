@@ -16,14 +16,14 @@ public class SettingsMenuUI : MonoBehaviour
     {
         resumeButton.onClick.AddListener(() =>
         {
-            ToggleMenu();
+            GameManager.Instance.TogglePauseGame();
         });
 
         settingsButton.onClick.AddListener(() =>
         {
-            settingsPanel.ShowPanel();
-            settingsPanel.SetPrevPanel(() => mainPanel.SetActive(true)); //revamp nanti masih rawan bug
             mainPanel.SetActive(false);
+            settingsPanel.SetPrevPanel(() => mainPanel.SetActive(true)); //revamp nanti masih rawan bug
+            settingsPanel.ShowPanel();
         });
 
         exitButton.onClick.AddListener(() =>
@@ -36,13 +36,12 @@ public class SettingsMenuUI : MonoBehaviour
 
     private void Start()
     {
-        GameInput.Instance.OnToggleSettings += ToggleMenu;
+        GameInput.Instance.OnToggleSettings += HandleToggleInput;
         gameObject.SetActive(false);
     }
 
-    private void ToggleMenu()
+    private void HandleToggleInput()
     {
-
         if (player.IsPlayerDetected()) return;
 
         GameManager.Instance.TogglePauseGame();
@@ -51,6 +50,6 @@ public class SettingsMenuUI : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameInput.Instance.OnToggleSettings -= ToggleMenu;
+        if(GameManager.Instance != null) GameInput.Instance.OnToggleSettings -= HandleToggleInput;
     }
 }

@@ -20,6 +20,14 @@ public class GameInput : MonoBehaviour
         inputActions.Player.ToggleSettings.performed += ToggleSettingsPerformed;
     }
 
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+        inputActions.Player.ToggleSettings.performed -= ToggleSettingsPerformed;
+        inputActions.Dispose();
+        Instance = null;
+    }
+
     private void ToggleSettingsPerformed(InputAction.CallbackContext obj)
     {
         OnToggleSettings?.Invoke();

@@ -12,13 +12,22 @@ public class GameplayUI : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
-
     }
 
-    public void UpdateScore()
+    private void Start()
     {
-        GameManager.Instance.IncreaseFlag();
-        collectedText.text = $"Collected Flag: {GameManager.Instance.GetFlagScore()}";
+        GameManager.Instance.OnFlagChanged += UpdateScore;
+        UpdateScore(GameManager.Instance.GetFlagScore());
     }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnFlagChanged -= UpdateScore;
+        }
+    }
+
+    public void UpdateScore(int score) => collectedText.text = $"Collected Flag: {score}";
 
 }
