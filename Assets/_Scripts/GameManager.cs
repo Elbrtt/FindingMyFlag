@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum GameState{Playing, Paused, Detected}
+public enum GameState{Playing, Paused, Detected, Won}
 
 public class GameManager : MonoBehaviour
 {
@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
 
     public void TogglePauseGame()
     {
-        if (gameState == GameState.Detected) return;
+        if (gameState == GameState.Detected || gameState == GameState.Won) return;
         SetState(gameState == GameState.Playing ? GameState.Paused : GameState.Playing);
     }
 

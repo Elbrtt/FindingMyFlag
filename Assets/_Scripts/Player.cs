@@ -71,6 +71,7 @@ public class Player : MonoBehaviour
     public void OnDetected()
     {
         if (isDetected || Time.time < immuneUntil) return;
+        if (GameManager.Instance.gameState != GameState.Playing) return;
 
         isDetected = true;
         GameManager.Instance.SetState(GameState.Detected);
