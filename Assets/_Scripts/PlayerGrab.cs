@@ -45,7 +45,9 @@ public class PlayerGrab : MonoBehaviour
         float offset = ledge.GetOffset(transform.position);
         Vector3 stand = ledge.GetStandPosition(offset);
         stand.y = transform.position.y;
-        Place(stand, Quaternion.LookRotation(ledge.transform.forward));
+        Vector3 forward = ledge.transform.forward;
+        forward.y = 0f;
+        Place(stand, Quaternion.LookRotation(forward.normalized));
 
         visual.PlayClimb();
         while (visual.IsClimbing) yield return null;

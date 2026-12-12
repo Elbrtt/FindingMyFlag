@@ -14,10 +14,11 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float respawnGraceTime = 1f;
 
-
+    private PlayerGrab grab;
     private bool isDetected;
     private Rigidbody rigidBody;
     private Vector2 moveInput;
+
 
     private bool isMoving;
     private bool movementLocked;
@@ -25,6 +26,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        grab = GetComponent<PlayerGrab>();
         rigidBody = GetComponent<Rigidbody>();
     }
 
@@ -95,6 +97,7 @@ public class Player : MonoBehaviour
 
     public void Respawn()
     {
+        if (grab != null) grab.ForceRelease();
         Vector3 pos = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
 
         rigidBody.linearVelocity = Vector3.zero;

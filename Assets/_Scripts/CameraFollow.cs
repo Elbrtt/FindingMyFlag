@@ -13,7 +13,7 @@ public class CameraFollow : MonoBehaviour
         fixedZ = player.transform.position.z;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         Vector3 pos = player.transform.position;
         pos.z = Mathf.Lerp(fixedZ, player.transform.position.z, zFollow);
