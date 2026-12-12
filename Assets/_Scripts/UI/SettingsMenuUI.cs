@@ -7,59 +7,40 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button exitButton;
 
-    [Header("Panels")]
-    [SerializeField] private GameObject mainPanel;
-    [SerializeField] private SettingsPanelUI settingsPanel;
-
     private void Awake()
     {
-        resumeButton.onClick.AddListener(() => GameManager.Instance.TogglePauseGame());
-        settingsButton.onClick.AddListener(OpenSettings);
+        resumeButton.onClick.AddListener(() =>
+        {
+            ToggleMenu();
+        });
+
+        settingsButton.onClick.AddListener(() =>
+        {
+
+        });
+
         exitButton.onClick.AddListener(() =>
         {
             Time.timeScale = 1f;
             Loader.Load(Loader.Scene.MainMenu);
         });
 
-        settingsPanel.OnBack += ShowMainPanel;
     }
 
     private void Start()
     {
-        GameInput.Instance.OnToggleSettings += HandleToggleInput;
-        GameManager.Instance.OnStateChanged += HandleStateChanged;
+        GameInput.Instance.OnToggleSettings += ToggleMenu;
         gameObject.SetActive(false);
+    }
+
+    private void ToggleMenu()
+    {
+        GameManager.Instance.TogglePauseGame();
+        gameObject.SetActive(!gameObject.activeSelf);
     }
 
     private void OnDestroy()
     {
-        if (settingsPanel != null)
-            settingsPanel.OnBack -= ShowMainPanel;
-        if (GameInput.Instance != null)
-            GameInput.Instance.OnToggleSettings -= HandleToggleInput;
-        if (GameManager.Instance != null)
-            GameManager.Instance.OnStateChanged -= HandleStateChanged;
+        GameInput.Instance.OnToggleSettings -= ToggleMenu;
     }
-
-    private void HandleToggleInput() => GameManager.Instance.TogglePauseGame();
-
-    private void HandleStateChanged(GameState state)
-    {
-        bool show = state == GameState.Paused;
-        gameObject.SetActive(show);
-
-        if (show)
-        {
-            settingsPanel.HidePanel();
-            mainPanel.SetActive(true);
-        }
-    }
-
-    private void OpenSettings()
-    {
-        mainPanel.SetActive(false);
-        settingsPanel.ShowPanel();
-    }
-
-    private void ShowMainPanel() => mainPanel.SetActive(true);
 }
