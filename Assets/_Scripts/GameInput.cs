@@ -7,7 +7,7 @@ public class GameInput : MonoBehaviour
     private InputSystem_Actions inputActions;
 
     public Action OnToggleSettings;
-
+    public Action OnInteract;
 
     private void Awake()
     {
@@ -18,6 +18,23 @@ public class GameInput : MonoBehaviour
 
         inputActions.Player.Enable();
         inputActions.Player.ToggleSettings.performed += ToggleSettingsPerformed;
+        inputActions.Player.Interact.performed += InteractPerformed;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+
+        inputActions.Player.ToggleSettings.performed -= ToggleSettingsPerformed;
+        inputActions.Player.Interact.performed -= InteractPerformed;
+        inputActions.Player.Disable();
+        inputActions.Dispose();
+        Instance = null;
+    }
+
+    private void InteractPerformed(InputAction.CallbackContext obj)
+    {
+        OnInteract?.Invoke();
     }
 
     private void ToggleSettingsPerformed(InputAction.CallbackContext obj)
