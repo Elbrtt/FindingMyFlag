@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 public class PlayerDetectedUI : MonoBehaviour
 {
-    public static PlayerDetectedUI Instance { get; private set; }
 
     [SerializeField] private Player player;
     [SerializeField] private Button respawnButton;
@@ -11,14 +10,9 @@ public class PlayerDetectedUI : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-
         respawnButton.onClick.AddListener(() =>
         {
-            player.ResetDetected();
-            player.RestartPlayerToSpawnPoint();
-            ToggleDetected();
+            player.Respawn();
         });
 
         exitButton.onClick.AddListener(() =>
@@ -30,12 +24,18 @@ public class PlayerDetectedUI : MonoBehaviour
 
     private void Start()
     {
+        GameManager.Instance.OnStateChanged += HandleStateChanged;
         gameObject.SetActive(false);
     }
 
-    public void ToggleDetected()
+    private void OnDestroy()
     {
-        gameObject.SetActive(!gameObject.activeSelf);
-        GameManager.Instance.TogglePauseGame();
+        if (GameManager.Instance != null) GameManager.Instance.OnStateChanged -= HandleStateChanged;
+    }
+
+    private void HandleStateChanged(GameState newState)
+    {
+        gameObject.SetActive(newState == GameState.Detected);
+
     }
 }

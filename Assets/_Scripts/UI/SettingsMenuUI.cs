@@ -6,7 +6,6 @@ public class SettingsMenuUI : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button exitButton;
-    [SerializeField] private Player player;
 
     [Header("Panels")]
     [SerializeField] private GameObject mainPanel;
@@ -14,43 +13,53 @@ public class SettingsMenuUI : MonoBehaviour
 
     private void Awake()
     {
-        resumeButton.onClick.AddListener(() =>
-        {
-            ToggleMenu();
-        });
-
-        settingsButton.onClick.AddListener(() =>
-        {
-            settingsPanel.ShowPanel();
-            settingsPanel.SetPrevPanel(() => mainPanel.SetActive(true)); //revamp nanti masih rawan bug
-            mainPanel.SetActive(false);
-        });
-
+        resumeButton.onClick.AddListener(() => GameManager.Instance.TogglePauseGame());
+        settingsButton.onClick.AddListener(OpenSettings);
         exitButton.onClick.AddListener(() =>
         {
             Time.timeScale = 1f;
             Loader.Load(Loader.Scene.MainMenu);
         });
 
+        settingsPanel.OnBack += ShowMainPanel;
     }
 
     private void Start()
     {
-        GameInput.Instance.OnToggleSettings += ToggleMenu;
+        GameInput.Instance.OnToggleSettings += HandleToggleInput;
+        GameManager.Instance.OnStateChanged += HandleStateChanged;
         gameObject.SetActive(false);
-    }
-
-    private void ToggleMenu()
-    {
-
-        if (player.IsPlayerDetected()) return;
-
-        GameManager.Instance.TogglePauseGame();
-        gameObject.SetActive(!gameObject.activeSelf);
     }
 
     private void OnDestroy()
     {
-        GameInput.Instance.OnToggleSettings -= ToggleMenu;
+        if (settingsPanel != null)
+            settingsPanel.OnBack -= ShowMainPanel;
+        if (GameInput.Instance != null)
+            GameInput.Instance.OnToggleSettings -= HandleToggleInput;
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnStateChanged -= HandleStateChanged;
     }
+
+    private void HandleToggleInput() => GameManager.Instance.TogglePauseGame();
+
+    private void HandleStateChanged(GameState state)
+    {
+        bool show = state == GameState.Paused;
+        gameObject.SetActive(show);
+
+        if (show)
+        {
+            settingsPanel.HidePanel();
+            mainPanel.SetActive(true);
+        }
+    }
+
+    private void OpenSettings()
+    {
+        mainPanel.SetActive(false);
+        settingsPanel.ShowPanel();
+    }
+
+    private void ShowMainPanel() => mainPanel.SetActive(true);
 }

@@ -7,30 +7,43 @@ public class Player : MonoBehaviour
     [SerializeField] private float playerSpeed = 3f;
 
     [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private float rayHeight = 1f;
-    [SerializeField] private float rayDistance = 3f;
     [SerializeField] private float groundOffset = 0f;
-    [SerializeField] private float maxVerticalSpeed = 20f;
+    [SerializeField] private float probeRadius = 0.25f;
+    [SerializeField] private float stepHeight = 0.35f;
+    [SerializeField] private float snapDownDistance = 0.5f;
+    [SerializeField] private float maxSnapSpeed = 20f;
 
+    [SerializeField] private float gravity = 25f;
+    [SerializeField] private float maxFallSpeed = 20f;
+
+    [SerializeField] private float respawnGraceTime = 1f;
+
+    private PlayerGrab grab;
     private bool isDetected;
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
+
     private bool isMoving;
+    private bool movementLocked;
+    private float immuneUntil;
+    private float verticalVelocity;
 
     private void Awake()
     {
+        grab = GetComponent<PlayerGrab>();
         rigidBody = GetComponent<Rigidbody>();
     }
 
     private void Update()
     {
         moveInput = GameInput.Instance.GetMovementVectorNormalized();
-        isMoving = moveInput != Vector2.zero;
+        isMoving =!movementLocked && moveInput != Vector2.zero;
     }
 
     private void FixedUpdate()
     {
+        if (movementLocked) return;
         HandleMovement();
     }
 
@@ -52,32 +65,72 @@ public class Player : MonoBehaviour
     private float GroundSnap(Vector3 horizontalVelocity)
     {
         Vector3 predicted = rigidBody.position + horizontalVelocity * Time.fixedDeltaTime;
-        Vector3 origin = predicted + Vector3.up * rayHeight;
-        if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit,
-                rayHeight + rayDistance, groundLayer, QueryTriggerInteraction.Ignore))
+        Vector3 origin = predicted + Vector3.up * (stepHeight + probeRadius);
+        float distance = stepHeight + snapDownDistance;
+
+        if (Physics.SphereCast(origin, probeRadius, Vector3.down, out RaycastHit hit,
+            distance, groundLayer, QueryTriggerInteraction.Ignore))
         {
-            return 0f;
+            verticalVelocity = 0f;
+            float targetY = hit.point.y + groundOffset;
+            float veloY = (targetY - rigidBody.position.y) / Time.fixedDeltaTime;
+            return Mathf.Clamp(veloY, -maxSnapSpeed, maxSnapSpeed);
         }
 
-        float targetY = hit.point.y + groundOffset;
-        float vy = (targetY - rigidBody.position.y) / Time.fixedDeltaTime;
-        return Mathf.Clamp(vy, -maxVerticalSpeed, maxVerticalSpeed);
+        verticalVelocity = Mathf.Max(verticalVelocity - gravity * Time.fixedDeltaTime, -maxFallSpeed);
+        return verticalVelocity;
+    }
+
+    public void SetMovementLocked(bool locked)
+    {
+        movementLocked = locked;
+        verticalVelocity = 0f;
+        if (locked) rigidBody.linearVelocity = Vector3.zero;
+        rigidBody.isKinematic = locked;
+    }
+
+    public void MoveBy(Vector3 delta)
+    {
+        Vector3 pos = rigidBody.position + delta;
+        rigidBody.position = pos;
+        transform.position = pos;
     }
 
     public void OnDetected()
     {
-        if (isDetected) return;
+        if (isDetected || Time.time < immuneUntil) return;
+        if (GameManager.Instance.gameState != GameState.Playing) return;
 
-        PlayerDetectedUI.Instance.ToggleDetected();
         isDetected = true;
+        GameManager.Instance.SetState(GameState.Detected);
     }
 
-    public void RestartPlayerToSpawnPoint()
+    public void Respawn()
     {
-        transform.position = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
+        if (grab != null) grab.ForceRelease();
+        Vector3 pos = GameManager.Instance.GetCurrentSpawnPoint().transform.position;
+
+        rigidBody.linearVelocity = Vector3.zero;
+        verticalVelocity = 0f;
+        rigidBody.position = pos;
+        transform.position = pos;
+        Physics.SyncTransforms();
+
+        isDetected = false;
+        immuneUntil = Time.time + respawnGraceTime;
+        GameManager.Instance.SetState(GameState.Playing);
     }
 
     public bool IsPlayerMoving() => isMoving;
     public bool IsPlayerDetected() => isDetected;
-    public bool ResetDetected() => isDetected = false;
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Vector3 top = transform.position + Vector3.up * (stepHeight + probeRadius);
+        Vector3 bottom = transform.position + Vector3.up * (probeRadius - snapDownDistance);
+        Gizmos.DrawWireSphere(top, probeRadius);
+        Gizmos.DrawWireSphere(bottom, probeRadius);
+        Gizmos.DrawLine(top, bottom);
+    }
 }
