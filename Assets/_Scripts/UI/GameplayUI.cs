@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameplayUI : MonoBehaviour
 {
     public static GameplayUI Instance { get; private set; }
     [SerializeField] private TextMeshProUGUI collectedText;
+    [SerializeField] private Player player;
 
     private void Awake()
     {
@@ -12,10 +14,20 @@ public class GameplayUI : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void UpdateScore()
+    private void Start()
     {
-        GameManager.Instance.IncreaseFlag();
-        collectedText.text = $"Collected Flag: {GameManager.Instance.GetFlagScore()}";
+        GameManager.Instance.OnFlagChanged += UpdateScore;
+        UpdateScore(GameManager.Instance.GetFlagScore());
     }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnFlagChanged -= UpdateScore;
+        }
+    }
+
+    public void UpdateScore(int score) => collectedText.text = $"Collected Flag: {score}";
 
 }
