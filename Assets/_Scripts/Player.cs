@@ -20,6 +20,7 @@ public class Player : MonoBehaviour
     private Vector2 moveInput;
 
     private bool isMoving;
+    private bool movementLocked;
     private float immuneUntil;
 
     private void Awake()
@@ -30,11 +31,12 @@ public class Player : MonoBehaviour
     private void Update()
     {
         moveInput = GameInput.Instance.GetMovementVectorNormalized();
-        isMoving = moveInput != Vector2.zero;
+        isMoving =!movementLocked && moveInput != Vector2.zero;
     }
 
     private void FixedUpdate()
     {
+        if (movementLocked) return;
         HandleMovement();
     }
 
@@ -66,6 +68,20 @@ public class Player : MonoBehaviour
         float targetY = hit.point.y + groundOffset;
         float vy = (targetY - rigidBody.position.y) / Time.fixedDeltaTime;
         return Mathf.Clamp(vy, -maxVerticalSpeed, maxVerticalSpeed);
+    }
+
+    public void SetMovementLocked(bool locked)
+    {
+        movementLocked = locked;
+        if (locked) rigidBody.linearVelocity = Vector3.zero;
+        rigidBody.isKinematic = locked;
+    }
+
+    public void MoveBy(Vector3 delta)
+    {
+        Vector3 pos = rigidBody.position + delta;
+        rigidBody.position = pos;
+        transform.position = pos;
     }
 
     public void OnDetected()
