@@ -1,0 +1,586 @@
+fileFormatVersion: 2
+guid: da77d68d42dacdc4593c2973b5443cf2
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dirt
+    second: {fileID: 2100000, guid: e30e8a19ad910ce44bc990c7dbcfaa94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Flag
+    second: {fileID: 2100000, guid: 2c2df8f1b2d01fc4a9bdd60e6e26a42e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Grass
+    second: {fileID: 2100000, guid: aa4aeceba231dfe4b9eda28ec4627b96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Grass.001
+    second: {fileID: 2100000, guid: 76de86c357175fa4caf7724b6f534d5a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_01
+    second: {fileID: 2100000, guid: 0a46583eeceaeed4d8e70cc40ee5ac51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_02
+    second: {fileID: 2100000, guid: 600a7b236bac08f42bdafa9344be7b53, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_03
+    second: {fileID: 2100000, guid: f981570b7c30f2d4ca610584a0a8a937, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Red
+    second: {fileID: 2100000, guid: e83c0161442558347bef9c5b139d5ac6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Stone
+    second: {fileID: 2100000, guid: 2274d34bf6fb31a458f47b69fa3abbbc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Wood_01
+    second: {fileID: 2100000, guid: 70306ebcd3c1f7f42baf0be65e767cf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Wood_02
+    second: {fileID: 2100000, guid: 62aeb50b86f19a740bb1d0b902c543bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Log
+    second: {fileID: 2100000, guid: f4158ae536e041d4dad39403f07d988c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LogStump
+    second: {fileID: 2100000, guid: 13995f40366bef34b86fceeb1a47994d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.003
+    second: {fileID: 2100000, guid: 1655171b632d4d148a738a3c0d001777, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.004
+    second: {fileID: 2100000, guid: 24c7d10279fad09459ef176a8ae9390c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.005
+    second: {fileID: 2100000, guid: d88c33c89635e2c41a17a1febdac9f23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.008
+    second: {fileID: 2100000, guid: 4bc17dd2e2048994188c848db07fe7ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Bamboo
+    second: {fileID: 2100000, guid: a6e21cacef4674b44adca53cad0df389, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Camo
+    second: {fileID: 2100000, guid: 57e75e22389d3684d9d014b53433f3d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Canvas_Olive
+    second: {fileID: 2100000, guid: 9dfff96ffcea98d49bd05f1d465596b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Canvas_Tan
+    second: {fileID: 2100000, guid: 3f4bfb461c031fc47a88c1c80537de8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Cloth_White
+    second: {fileID: 2100000, guid: 699179bf507c0254f8c46adc443106e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Concrete
+    second: {fileID: 2100000, guid: 17fc42e81aeda7742aafd3024568c1a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Dark
+    second: {fileID: 2100000, guid: acdf31cdb3f9e0a45bf61bead6d8a76a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Flag_MerahPutih
+    second: {fileID: 2100000, guid: a26b503b04be8e74bbbe0d7158a9a3b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Glass
+    second: {fileID: 2100000, guid: dc396001ff6dfa94dacd172495bea07d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Hazard_RW
+    second: {fileID: 2100000, guid: 60c9fbd0f18ddc04e8c088c23782c1f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Hazard_YB
+    second: {fileID: 2100000, guid: 7ddf750265a6b6d42998b909605c4c21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Light_Red
+    second: {fileID: 2100000, guid: 62de3b416e13937469d3963d263643b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Light_Yellow
+    second: {fileID: 2100000, guid: bc37d339a1fb5504893ad77a5a7a117d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Loreng
+    second: {fileID: 2100000, guid: d4172e8a81b5b24498e9cda8a229f215, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Blue
+    second: {fileID: 2100000, guid: 695c706a94599c84dad94547ebb0c6cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Olive
+    second: {fileID: 2100000, guid: 07e78644ccdba7143b30c8a204bf83ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Rust
+    second: {fileID: 2100000, guid: 6681487d1c08b9c4796bfa13dc245f66, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Paint_Red
+    second: {fileID: 2100000, guid: 306013d4e7b738e4b8f0fba7b3e20d5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Paint_White
+    second: {fileID: 2100000, guid: a32a5df9c7e712e4fa53212d25bf37d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_RW_Bands
+    second: {fileID: 2100000, guid: 3117b81985345a24dac73aeb66877791, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Rubber
+    second: {fileID: 2100000, guid: 1b4cd2bb35f0db246a68d5ddcd1375ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Sandbag
+    second: {fileID: 2100000, guid: 28c7c341934ea7244be711229904ea88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Sign
+    second: {fileID: 2100000, guid: 1702c5f35263cfb49bd417c742460e36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Steel_Dark
+    second: {fileID: 2100000, guid: 08bd54a911e9b0f4e9e739fb4d3e074a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Tin_Roof
+    second: {fileID: 2100000, guid: a5a1a9c053a131545b514cf14fc0b7a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_End
+    second: {fileID: 2100000, guid: 48f253dc03926d7419efec7a309832d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Green
+    second: {fileID: 2100000, guid: 6c6695a6e7c028246a6ae5528ebe6d98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Log
+    second: {fileID: 2100000, guid: e45ed5444cd39fc4980366a945b543d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Plank
+    second: {fileID: 2100000, guid: 1593d9b0739ffbe43942595e805db6ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Terpal
+    second: {fileID: 2100000, guid: 612722f3cfbfc444e8148892a8642330, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 360_F_30088897_Ve8l4NOA008JQPagK9ZiRLnaF
+    second: {fileID: 2800000, guid: d7522393cf7239f458610674c0e0e1d8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Dirt_tint
+    second: {fileID: 2800000, guid: f29dcf9cb45a57746ad5af3e3c8f12c0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Grass_tint
+    second: {fileID: 2800000, guid: c83510fdf0dc288449b72d088035b48c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Grass_tint_2
+    second: {fileID: 2800000, guid: 1334432cf403e72478cca72f591cc249, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_01
+    second: {fileID: 2800000, guid: 4376e76a4d546884394a793942632929, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_02
+    second: {fileID: 2800000, guid: 5654db6a4c022094d814f7e6b065fc55, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Leaf_03
+    second: {fileID: 2800000, guid: b667b3d0cc401524fa602ad37d4d1e5a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Red
+    second: {fileID: 2800000, guid: faaa8604b1c0e1549be4e0435b21b34d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Stone
+    second: {fileID: 2800000, guid: d9bab2ff959d0214abb09f6bf5d10f2d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Wood_01
+    second: {fileID: 2800000, guid: 97d4e6a8e7cffe0459dd98b339d25652, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jungle_Wood_02
+    second: {fileID: 2800000, guid: adc29327f7d5ee74ea29aee2f11b491c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Material_tint
+    second: {fileID: 2800000, guid: eceb0f06bbc648e40a10c745f824a98d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Material_tint_2
+    second: {fileID: 2800000, guid: fa173cd21e0a2394abea878c4726b055, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Bamboo
+    second: {fileID: 2800000, guid: 47232d66698af8244ac14ee265befe56, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Camo
+    second: {fileID: 2800000, guid: a859677d4868915419a7c5a2cafce868, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Canvas_Olive
+    second: {fileID: 2800000, guid: 22c59aecae96a5644b03beedb8f3cc58, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Canvas_Tan
+    second: {fileID: 2800000, guid: 37202d27d424a6040bfc593c32988a0a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Cloth_White
+    second: {fileID: 2800000, guid: 52dbf902a181a104ea8ff67fca871e09, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Concrete
+    second: {fileID: 2800000, guid: dc2d7eb8aa4325049bff6d0d0b8dffec, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Dark
+    second: {fileID: 2800000, guid: 5e87d9f666ebf9741a0003af89ae2669, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Flag_MerahPutih
+    second: {fileID: 2800000, guid: af85ec85f4fe0aa43ab9f4e0b0c15d4d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Glass
+    second: {fileID: 2800000, guid: 583d02b9a6b8195498b4ea4d04444ded, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Hazard_RW
+    second: {fileID: 2800000, guid: df4b13aeb0d060a45bb69553516a0465, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Hazard_YB
+    second: {fileID: 2800000, guid: 0676789393247074eab5889f781028e7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Light_Red
+    second: {fileID: 2800000, guid: 7627274a4b46cd44cb06b8a356121553, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Light_Yellow
+    second: {fileID: 2800000, guid: 6375533d841048c469601f11757585c1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Loreng
+    second: {fileID: 2800000, guid: 70ca43ae969ba21488549a810352eff5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Blue
+    second: {fileID: 2800000, guid: 47f9ecba6442ed144988157fd0f4019d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Olive
+    second: {fileID: 2800000, guid: 26f27c4c286654544bd7e66569a50988, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Metal_Rust
+    second: {fileID: 2800000, guid: 0de78c9c5d0fd3e468429eb2d70fb721, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Paint_Red
+    second: {fileID: 2800000, guid: 270870f3d790149479f7f7f78b19ad40, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Paint_White
+    second: {fileID: 2800000, guid: 3e1b24f5938dfd04b8ce971e2277745f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_RW_Bands
+    second: {fileID: 2800000, guid: 4e16b95509927944aa89845294497db9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Rubber
+    second: {fileID: 2800000, guid: 152f56ecdf3768c4990a6ba064224d85, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Sandbag
+    second: {fileID: 2800000, guid: 076d39401967ed74d9274a07691e7390, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Sign
+    second: {fileID: 2800000, guid: f16c2c1b8ddc049468152970e8c14317, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Steel_Dark
+    second: {fileID: 2800000, guid: 53c4b9575ee3ced4b84d37fb34ce9df2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Tin_Roof
+    second: {fileID: 2800000, guid: 5f4eb55945ea3454ab1f304e485abda0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_End
+    second: {fileID: 2800000, guid: 98f284d847f99314cb2de8b2316570f7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Green
+    second: {fileID: 2800000, guid: 00f7b2462958168409715c38ef84d9b4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Log
+    second: {fileID: 2800000, guid: 5e1a7d14b1b4f304ebbd9c943babb7e2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Mil_Wood_Plank
+    second: {fileID: 2800000, guid: 46596310d2634834db788668f49af2bc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: images
+    second: {fileID: 2800000, guid: 93644f86f9dda7d43af632ea554570c6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: images_2
+    second: {fileID: 2800000, guid: 57912fbfc46b0894ba91478274493256, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: istockphoto-1356834193-640x640
+    second: {fileID: 2800000, guid: a76e15adc5add8743a94064d96dfbfcd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: istockphoto-494065052-612x612
+    second: {fileID: 2800000, guid: 5dc1d71d485a2814a918177aedfeec14, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: pngtree-wooden-log-crosssection-view-png
+    second: {fileID: 2800000, guid: 80ff3c2c5e3cebc4b87ae6741f4805e2, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
