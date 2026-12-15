@@ -28,6 +28,6 @@ public class GameplayUI : MonoBehaviour
         }
     }
 
-    public void UpdateScore(int score) => collectedText.text = $"Collected Flag: {score}";
+    public void UpdateScore(int score) => collectedText.text = $"Collected Flag: {score}/3";
 
 }
