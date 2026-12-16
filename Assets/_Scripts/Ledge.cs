@@ -10,10 +10,7 @@ public class Ledge : MonoBehaviour
     [SerializeField] private float standOffset = 0.4f;
     [SerializeField] private float climbForward = 0.6f;
 
-    [Header("UI")]
-    [SerializeField] private GameObject indicator;
 
-    private void Awake() => ShowIndicator(false);
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,8 +26,10 @@ public class Ledge : MonoBehaviour
 
     public void ShowIndicator(bool show)
     {
-        if (indicator != null && indicator.activeSelf != show)
-            indicator.SetActive(show);
+        if (GameplayUI.Instance != null)
+        {
+            GameplayUI.Instance.SetGrabIndicator(show);
+        }
     }
 
     public bool CanClimbFrom(Vector3 playerPos) =>

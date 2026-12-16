@@ -22,6 +22,13 @@ public class PlayerVisual : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+    public void PlayFootsteps()
+    {
+        if (AudioManager.Instance == null) return;
+        if (player.IsFalling()) return;
+        AudioManager.Instance.PlayGameVolume(AudioManager.GameAudio.footsteps, transform.position);
+    }
+
     private void LateUpdate()
     {
         animator.SetBool(PLAYER_MOVE_ANIMATOR, player.IsPlayerMoving());
