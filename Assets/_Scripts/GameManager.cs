@@ -24,6 +24,14 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         currentSpawnPoint = firstSpawnPoint;
+
+        ApplyCursor(gameState);
+        Cursor.visible = false;
+
+        if(AudioManager.Instance != null)
+        {
+            AudioManager.Instance.ChangeMusicSource(AudioManager.Music.forests);
+        }
     }
 
     private void OnDestroy()
@@ -32,15 +40,32 @@ public class GameManager : MonoBehaviour
         {
             Instance = null;
             Time.timeScale = 1f;
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
         }
     }
 
     public void SetState(GameState newState)
     {
         if (gameState == newState) return;
+
         gameState = newState;
         Time.timeScale = newState == GameState.Playing ? 1f : 0f;
+        ApplyCursor(newState);
+
+        if (AudioManager.Instance != null)
+        {
+            if (newState == GameState.Playing) AudioManager.Instance.ResumeMusic();
+            else AudioManager.Instance.PauseMusic();
+        }
+
         OnStateChanged?.Invoke(newState);
+    }
+
+    private void ApplyCursor(GameState newState)
+    {
+        Cursor.lockState = newState == GameState.Playing ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = newState == GameState.Playing ? false : true;
     }
 
     public void TogglePauseGame()

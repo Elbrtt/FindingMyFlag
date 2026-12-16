@@ -8,6 +8,7 @@ public class LoaderCallback : MonoBehaviour
     private void Start()
     {
         StartCoroutine(LoadSequence());
+        if (AudioManager.Instance != null) AudioManager.Instance.ChangeMusicSource(AudioManager.Music.none);
     }
 
     private IEnumerator LoadSequence()

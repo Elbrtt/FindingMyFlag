@@ -14,6 +14,7 @@ public class WatchTowerCollider : MonoBehaviour
         if (other.TryGetComponent(out Player player))
         {
             if (player == null || player.IsPlayerDetected()) return;
+            if(AudioManager.Instance != null) AudioManager.Instance.PlayGameVolume(AudioManager.GameAudio.spotted, transform.position);
             detectRoutine = StartCoroutine(DelayDetection(player));
         }
     }
@@ -39,6 +40,7 @@ public class WatchTowerCollider : MonoBehaviour
     {
         yield return new WaitForSeconds(delayDuration);
         detectRoutine = null;
+        if(AudioManager.Instance != null) AudioManager.Instance.PlayGameVolume(AudioManager.GameAudio.gunshot, transform.position);
         player.OnDetected();
     }
 }

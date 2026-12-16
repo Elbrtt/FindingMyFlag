@@ -23,7 +23,6 @@ public class Player : MonoBehaviour
     private Rigidbody rigidBody;
     private Vector2 moveInput;
 
-
     private bool isMoving;
     private bool movementLocked;
     private float immuneUntil;
@@ -123,7 +122,7 @@ public class Player : MonoBehaviour
 
     public bool IsPlayerMoving() => isMoving;
     public bool IsPlayerDetected() => isDetected;
-
+    public bool IsFalling() => verticalVelocity != 0;
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
