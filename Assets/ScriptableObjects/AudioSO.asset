@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d874237eb4b3e94a838689d08792de1, type: 3}
+  m_Name: AudioSO
+  m_EditorClassIdentifier: Assembly-CSharp::AudioSourceSO
+  footsteps: {fileID: 8300000, guid: 1cd9c8491dfdca64884aeec9c2136936, type: 3}
+  forestsMusic: {fileID: 8300000, guid: 00a4f924acc3bfd459c9cc5dcfbb4795, type: 3}
+  gunShot: {fileID: 8300000, guid: 81a5fe8976cf032439f5f7e0f239b4b1, type: 3}
+  menuMusic: {fileID: 8300000, guid: 143d6cd1fdb36d74389f1477e84cc726, type: 3}
+  militaryMusic: {fileID: 8300000, guid: 73aa2f2ccdd67624a9b1166fd740a372, type: 3}
+  spottedFX: {fileID: 8300000, guid: 44c4627f335f52b47914047257eb3c57, type: 3}
+  uiBtnAudio: {fileID: 8300000, guid: 57ac3822eb8a8794f838afc8773a8d80, type: 3}
