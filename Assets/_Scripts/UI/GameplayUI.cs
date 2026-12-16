@@ -6,12 +6,15 @@ public class GameplayUI : MonoBehaviour
 {
     public static GameplayUI Instance { get; private set; }
     [SerializeField] private TextMeshProUGUI collectedText;
+    [SerializeField] private GameObject grabIndicator;
+    [SerializeField] private TextMeshProUGUI grabIndicatorText;
     [SerializeField] private Player player;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+        grabIndicator.SetActive(false);
     }
 
     private void Start()
@@ -28,6 +31,12 @@ public class GameplayUI : MonoBehaviour
         }
     }
 
-    public void UpdateScore(int score) => collectedText.text = $"Collected Flag: {score}";
+    public void SetGrabIndicator(bool value)
+    {
+        if(GameInput.Instance != null) grabIndicatorText.text= GameInput.Instance.GetBindingText(GameInput.Binding.Grab);
+        grabIndicator.SetActive(value);
+    }
+
+    public void UpdateScore(int score) => collectedText.text = $"{score}/3";
 
 }
