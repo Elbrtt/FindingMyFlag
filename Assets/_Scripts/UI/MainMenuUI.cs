@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class MainMenuUI : MonoBehaviour
 {
+
+    [SerializeField] private Button continueButton;
     [SerializeField] private Button playButton;
     [SerializeField] private Button settingButton;
     [SerializeField] private Button exitButton;
@@ -12,8 +14,16 @@ public class MainMenuUI : MonoBehaviour
 
     private void Awake()
     {
+        continueButton.onClick.AddListener(() =>
+        {
+            SaveSystem.ContinueRequested = true;
+            Loader.Load(Loader.Scene.GameplayScene);
+        });
+
         playButton.onClick.AddListener(() =>
         {
+            SaveSystem.Delete();                 // new game = hapus save lama
+            SaveSystem.ContinueRequested = false;
             Loader.Load(Loader.Scene.GameplayScene);
         });
 
@@ -31,6 +41,7 @@ public class MainMenuUI : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioManager.Instance.ChangeMusicSource(AudioManager.Music.mainMenu);
+        continueButton.gameObject.SetActive(SaveSystem.HasSave());
         settingsPanel.HidePanel();
     }
 
