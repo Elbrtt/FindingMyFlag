@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum GameState{Playing, Paused, Detected, Won}
@@ -10,10 +11,12 @@ public class GameManager : MonoBehaviour
     public Action<GameState> OnStateChanged;
     public Action<int> OnFlagChanged;
 
+    [SerializeField] private Player player;
     [SerializeField] private SpawnPoint firstSpawnPoint;
 
     private SpawnPoint currentSpawnPoint;
-    private int collectedFlag = 0;
+    private HashSet<string> collectedFlagIds = new HashSet<string>();
+    private bool loadedFromSave;
 
     public GameState gameState { get; private set; } = GameState.Playing;
 
@@ -28,10 +31,18 @@ public class GameManager : MonoBehaviour
         ApplyCursor(gameState);
         Cursor.visible = false;
 
-        if(AudioManager.Instance != null)
+        if (AudioManager.Instance != null)
         {
             AudioManager.Instance.ChangeMusicSource(AudioManager.Music.forests);
         }
+
+        if (SaveSystem.ContinueRequested && SaveSystem.HasSave()) LoadGame();
+        SaveSystem.ContinueRequested = false;
+    }
+
+    private void Start()
+    {
+        if (loadedFromSave) player.Respawn();
     }
 
     private void OnDestroy()
@@ -43,6 +54,27 @@ public class GameManager : MonoBehaviour
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
         }
+    }
+
+    private void LoadGame()
+    {
+        string spawnId = SaveSystem.LoadSpawnId();
+        foreach (SpawnPoint sp in FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None))
+        {
+            if (sp.Id == spawnId)
+            {
+                currentSpawnPoint = sp;
+                break;
+            }
+        }
+        collectedFlagIds = SaveSystem.LoadFlags();
+        loadedFromSave = true;
+    }
+
+    private void SaveGame()
+    {
+        if (currentSpawnPoint == null) return;
+        SaveSystem.Save(currentSpawnPoint.Id, collectedFlagIds);
     }
 
     public void SetState(GameState newState)
@@ -74,13 +106,19 @@ public class GameManager : MonoBehaviour
         SetState(gameState == GameState.Playing ? GameState.Paused : GameState.Playing);
     }
 
-    public void SetCurrentSpawnPoint(SpawnPoint spawnPoint)=> currentSpawnPoint = spawnPoint;
+    public void SetCurrentSpawnPoint(SpawnPoint spawnPoint)
+    {
+        currentSpawnPoint = spawnPoint;
+        SaveGame();
+    }
     public SpawnPoint GetCurrentSpawnPoint() => currentSpawnPoint;
 
-    public void AddFlag()
+    public void AddFlag(string id)
     {
-        collectedFlag++;
-        OnFlagChanged?.Invoke(collectedFlag);
+        if (!collectedFlagIds.Add(id)) return;
+        OnFlagChanged?.Invoke(collectedFlagIds.Count);
     }
-    public int GetFlagScore() => collectedFlag;
+
+    public bool IsFlagCollected(string id) => collectedFlagIds.Contains(id);
+    public int GetFlagScore() => collectedFlagIds.Count;
 }

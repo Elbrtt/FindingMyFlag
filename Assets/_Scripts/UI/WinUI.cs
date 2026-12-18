@@ -11,6 +11,7 @@ public class WinUI : MonoBehaviour
         playAgainButton.onClick.AddListener(() =>
         {
             Time.timeScale = 1f;
+            SaveSystem.Delete();
             Loader.Load(Loader.Scene.GameplayScene);
         });
         backButton.onClick.AddListener(() =>

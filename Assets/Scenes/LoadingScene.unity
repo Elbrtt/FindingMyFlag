@@ -570,7 +570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b35c179cf0fb7c34ab85abfd23f0e6c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoaderCallback
-  startLoadingTime: 1
+  startLoadingTime: 0.1
 --- !u!1 &1826611326
 GameObject:
   m_ObjectHideFlags: 0
