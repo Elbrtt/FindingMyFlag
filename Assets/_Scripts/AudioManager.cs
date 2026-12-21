@@ -23,7 +23,8 @@ public class AudioManager : MonoBehaviour
         footsteps,
         gunshot,
         spotted,
-        uiClick
+        uiClick,
+        flagCollect
     }
 
     private Music currentMusic;
@@ -84,6 +85,9 @@ public class AudioManager : MonoBehaviour
                 break;
             case GameAudio.uiClick:
                 gameVolumeSource.PlayOneShot(audioSourceSO.uiBtnAudio);
+                break;
+            case GameAudio.flagCollect:
+                gameVolumeSource.PlayOneShot(audioSourceSO.flagCollect);
                 break;
         }
     }

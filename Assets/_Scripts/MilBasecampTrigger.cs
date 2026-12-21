@@ -7,7 +7,8 @@ public class MilBasecampTrigger : MonoBehaviour
         if (GameManager.Instance.gameState != GameState.Playing) return;
         if (other.gameObject.TryGetComponent(out Player player))
         {
-            AudioManager.Instance.ChangeMusicSource(AudioManager.Music.military);
+            if(AudioManager.Instance != null)
+                AudioManager.Instance.ChangeMusicSource(AudioManager.Music.military);
         }
     }
 
@@ -16,7 +17,8 @@ public class MilBasecampTrigger : MonoBehaviour
         if (GameManager.Instance.gameState != GameState.Playing) return;
         if (other.gameObject.TryGetComponent(out Player player))
         {
-            AudioManager.Instance.ChangeMusicSource(AudioManager.Music.forests);
+            if(AudioManager.Instance != null)
+                AudioManager.Instance.ChangeMusicSource(AudioManager.Music.forests);
         }
     }
 }
