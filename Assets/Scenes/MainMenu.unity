@@ -2489,7 +2489,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PLAY
+  m_text: new game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f16b51ec047639e4088314d2cf353570, type: 2}
   m_sharedMaterial: {fileID: -1742998444187110781, guid: f16b51ec047639e4088314d2cf353570, type: 2}

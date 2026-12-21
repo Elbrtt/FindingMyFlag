@@ -3,6 +3,8 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
     [SerializeField] private string flagId;
+    [SerializeField] private ParticleSystem collectFx;
+    [SerializeField] private GameObject flagVisual;
     private bool collected;
 
     private void Start()
@@ -10,7 +12,7 @@ public class Interactable : MonoBehaviour
         if (GameManager.Instance.IsFlagCollected(flagId))
         {
             collected = true;
-            gameObject.SetActive(false);
+            flagVisual.gameObject.SetActive(false);
         }
     }
     private void OnTriggerEnter(Collider other)
@@ -18,10 +20,14 @@ public class Interactable : MonoBehaviour
         if (collected) return;
         if (other.gameObject.TryGetComponent(out Player player))
         {
-            Debug.Log("Object Interacted");
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayGameVolume(AudioManager.GameAudio.flagCollect, transform.position);
+
+            collectFx.Play();
             collected = true;
             GameManager.Instance.AddFlag(flagId);
-            gameObject.SetActive(false);
+            flagVisual.gameObject.SetActive(false);
+
         }
     }
 

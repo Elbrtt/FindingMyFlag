@@ -10,4 +10,5 @@ public class AudioSourceSO : ScriptableObject
     public AudioClip militaryMusic;
     public AudioClip spottedFX;
     public AudioClip uiBtnAudio;
+    public AudioClip flagCollect;
 }
