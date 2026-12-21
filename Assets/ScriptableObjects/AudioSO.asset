@@ -17,6 +17,6 @@ MonoBehaviour:
   gunShot: {fileID: 8300000, guid: 81a5fe8976cf032439f5f7e0f239b4b1, type: 3}
   menuMusic: {fileID: 8300000, guid: 143d6cd1fdb36d74389f1477e84cc726, type: 3}
   militaryMusic: {fileID: 8300000, guid: 73aa2f2ccdd67624a9b1166fd740a372, type: 3}
-  spottedFX: {fileID: 8300000, guid: 44c4627f335f52b47914047257eb3c57, type: 3}
+  spottedFX: {fileID: 8300000, guid: c56c324e56639b84cbd1f9c52f80c030, type: 3}
   uiBtnAudio: {fileID: 8300000, guid: 57ac3822eb8a8794f838afc8773a8d80, type: 3}
   flagCollect: {fileID: 8300000, guid: 24a6c7b922ad6eb4880b8aca7857f022, type: 3}
